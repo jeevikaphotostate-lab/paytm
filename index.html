@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F7F9"
+    android:padding="20dp">
+
+    <!-- Card View for Receipt Look -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:gravity="center">
+
+            <!-- Custom Success Green Circle Icon -->
+            <ImageView
+                android:id="@+id/ivSuccessCheck"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@android:drawable/checkbox_on_background"
+                android:tint="#00C853"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Payment Successful"
+                android:textColor="#00C853"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Dynamic Amount -->
+            <TextView
+                android:id="@+id/tvAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹ 0.00"
+                android:textColor="#212121"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Transaction Details -->
+            <TextView
+                android:id="@+id/tvReceiverName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sent to: Demo Merchant"
+                android:textColor="#616161"
+                android:textSize="16sp"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tvTxnId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Txn ID: TXN123456789"
+                android:textColor="#757575"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tvDateTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Date &amp; Time: DD-MM-YYYY"
+                android:textColor="#757575"
+                android:textSize="14sp"
+                android:layout_marginBottom="24dp"/>
+
+            <!-- Action Button -->
+            <Button
+                android:id="@+id/btnDone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Back to Dashboard"
+                android:backgroundTint="#0288D1"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</RelativeLayout>package com.example.custompaymentui;
+
+import android.media.MediaPlayer;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.Random;
+
+public class PaymentSuccessActivity extends AppCompatActivity {
+
+    private TextView tvAmount, tvReceiverName, tvTxnId, tvDateTime;
+    private Button btnDone;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_payment_success);
+
+        // Views Initialize karna
+        tvAmount = findViewById(R.id.tvAmount);
+        tvReceiverName = findViewById(R.id.tvReceiverName);
+        tvTxnId = findViewById(R.id.tvTxnId);
+        tvDateTime = findViewById(R.id.tvDateTime);
+        btnDone = findViewById(R.id.btnDone);
+
+        // 1. Dynamic Data Set karna (Professional Touch)
+        String inputAmount = "500"; // Yeh aap pichli screen se intent ke throgh le sakte hain
+        String merchantName = "Sharma General Store";
+        
+        tvAmount.setText("₹ " + inputAmount);
+        tvReceiverName.setText("Sent to: " + merchantName);
+
+        // 2. Random Transaction ID Generate karna
+        String randomTxn = "TXN" + (100000000 + new Random().nextInt(900000000));
+        tvTxnId.setText("Txn ID: " + randomTxn);
+
+        // 3. Current Live Date & Time stamp lagana
+        String currentDateTime = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(new Date());
+        tvDateTime.setText("Date & Time: " + currentDateTime);
+
+        // 4. Optional: Audio/Chime Playback (For Confirmation alert)
+        // Note: Apne 'res/raw' folder me koi chhota chime.mp3 audio rakh kar ise uncomment kar sakte hain
+        /*
+        MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.chime);
+        mediaPlayer.start();
+        */
+
+        // Button Click to Finish
+        btnDone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish(); // Close activity
+            }
+        });
+    }
+}
